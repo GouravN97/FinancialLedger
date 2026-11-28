@@ -1,0 +1,22 @@
+name: ci
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  pull-requests: read   # gitleaks lists a pull request's commits
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pytest pytest-cov ruff
+      - run: ruff check .                                                      # NFR-19
+      - run: python -m pytest -q --cov=app/ledger --cov-fail-under=85          # NFR-18, TQ-5
+      - run: python scripts/check_skills.py && python scripts/check_brain.py   # SK-1
+      - uses: gitleaks/gitleaks-action@v2                                      # NFR-15
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }

@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import sqlite3
 from collections import defaultdict
-from typing import Callable
+from collections.abc import Callable
 
 from app.ledger.hashing import GENESIS_HASH, chain_hash
 from app.ledger.repository import LedgerRepository

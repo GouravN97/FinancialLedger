@@ -3,10 +3,14 @@
 import pytest
 
 from app.errors import LedgerError
-from app.ledger.hashing import (GENESIS_HASH, canonical_json, chain_hash, request_fingerprint,
-                                transaction_payload)
+from app.ledger.hashing import (
+    GENESIS_HASH,
+    canonical_json,
+    chain_hash,
+    request_fingerprint,
+    transaction_payload,
+)
 from app.money import format_minor, parse_amount, parse_currency
-
 
 # ---------- money (C-3, NFR-8, BR-4, FR-2.7) ----------
 
@@ -60,7 +64,7 @@ ENTRIES = [
 
 
 def test_canonical_json_is_sorted_and_compact():
-    assert canonical_json({"b": 1, "a": "₹"}) == '{"a":"₹","b":1}'.encode("utf-8")
+    assert canonical_json({"b": 1, "a": "₹"}) == '{"a":"₹","b":1}'.encode()
 
 
 def test_payload_uses_only_the_listed_fields():

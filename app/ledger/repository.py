@@ -7,7 +7,7 @@ money rules; they read and write rows and leave decisions to the service.
 from __future__ import annotations
 
 import sqlite3
-from typing import Iterable, Optional
+from collections.abc import Iterable
 
 
 class LedgerRepository:
@@ -48,7 +48,7 @@ class LedgerRepository:
             (account_id, name, created_at),
         )
 
-    def get_account(self, account_id: str) -> Optional[sqlite3.Row]:
+    def get_account(self, account_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()
 
     def insert_wallet(self, wallet_id: str, account_id: str, currency: str, created_at: str) -> None:
@@ -58,12 +58,12 @@ class LedgerRepository:
             (wallet_id, account_id, currency, created_at),
         )
 
-    def find_user_wallet(self, account_id: str, currency: str) -> Optional[sqlite3.Row]:
+    def find_user_wallet(self, account_id: str, currency: str) -> sqlite3.Row | None:
         return self.conn.execute(
             "SELECT * FROM wallets WHERE account_id = ? AND currency = ?", (account_id, currency)
         ).fetchone()
 
-    def get_wallet(self, wallet_id: str) -> Optional[sqlite3.Row]:
+    def get_wallet(self, wallet_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM wallets WHERE id = ?", (wallet_id,)).fetchone()
 
     def get_internal_wallet(self, kind: str, currency: str) -> sqlite3.Row:
@@ -82,7 +82,7 @@ class LedgerRepository:
 
     # ---------- transactions and entries ----------
 
-    def last_transaction(self) -> Optional[sqlite3.Row]:
+    def last_transaction(self) -> sqlite3.Row | None:
         return self.conn.execute("SELECT seq, hash FROM transactions ORDER BY seq DESC LIMIT 1").fetchone()
 
     def insert_transaction(self, tx: dict) -> None:
@@ -101,10 +101,10 @@ class LedgerRepository:
         )
         return cur.lastrowid
 
-    def get_transaction(self, transaction_id: str) -> Optional[sqlite3.Row]:
+    def get_transaction(self, transaction_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM transactions WHERE id = ?", (transaction_id,)).fetchone()
 
-    def find_reversal_of(self, transaction_id: str) -> Optional[sqlite3.Row]:
+    def find_reversal_of(self, transaction_id: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM transactions WHERE reverses_id = ?", (transaction_id,)).fetchone()
 
     def entries_of(self, transaction_id: str) -> list[sqlite3.Row]:
@@ -112,7 +112,7 @@ class LedgerRepository:
             "SELECT * FROM ledger_entries WHERE transaction_id = ? ORDER BY id", (transaction_id,)
         ).fetchall()
 
-    def wallet_entries(self, wallet_id: str, after_id: Optional[int], limit: int) -> list[sqlite3.Row]:
+    def wallet_entries(self, wallet_id: str, after_id: int | None, limit: int) -> list[sqlite3.Row]:
         # Writes are serialised (FR-3.1), so entry ids grow in sequence order.
         return self.conn.execute(
             "SELECT e.*, t.seq, t.type, t.created_at FROM ledger_entries e"
@@ -131,11 +131,11 @@ class LedgerRepository:
 
     # ---------- idempotency ----------
 
-    def get_idempotency(self, key: str) -> Optional[sqlite3.Row]:
+    def get_idempotency(self, key: str) -> sqlite3.Row | None:
         return self.conn.execute("SELECT * FROM idempotency_keys WHERE key = ?", (key,)).fetchone()
 
     def insert_idempotency(self, key: str, fingerprint: str, status_code: int, response_body: str,
-                           transaction_id: Optional[str], created_at: str) -> None:
+                           transaction_id: str | None, created_at: str) -> None:
         self.conn.execute(
             "INSERT INTO idempotency_keys (key, fingerprint, status_code, response_body, transaction_id, created_at)"
             " VALUES (?, ?, ?, ?, ?, ?)",

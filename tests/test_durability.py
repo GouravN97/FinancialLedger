@@ -42,7 +42,7 @@ svc.deposit(a, 50000, idem("deposit-0001", {{"n": 1}}))
 
 def run_child(db_path: Path, body: str) -> dict:
     code = CHILD_SETUP.format(root=str(REPO_ROOT), db=str(db_path)) + textwrap.dedent(body)
-    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, check=False)
     assert proc.returncode == 137, f"child did not die as planned:\n{proc.stdout}\n{proc.stderr}"
     return json.loads(proc.stdout.strip().splitlines()[-1])
 

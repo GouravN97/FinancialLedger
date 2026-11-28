@@ -44,9 +44,9 @@ import json
 import re
 import sqlite3
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Callable, Optional
 
 from app.errors import LedgerError
 from app.ledger.hashing import GENESIS_HASH, chain_hash
@@ -60,7 +60,7 @@ MAX_PAGE_SIZE = 500
 
 @dataclass(frozen=True)
 class IdempotencyRequest:
-    key: Optional[str]
+    key: str | None
     fingerprint: str
 
 
@@ -245,8 +245,8 @@ class LedgerService:
             raise LedgerError("SYSTEM_WALLET_NOT_ALLOWED", "system and FX clearing wallets cannot be used here")
         return wallet
 
-    def _post(self, tx_type: str, legs: list, reverses_id: Optional[str] = None,
-              admin_id: Optional[str] = None, reason: Optional[str] = None) -> tuple:
+    def _post(self, tx_type: str, legs: list, reverses_id: str | None = None,
+              admin_id: str | None = None, reason: str | None = None) -> tuple:
         """Write one balanced transaction. Must run inside an open BEGIN IMMEDIATE.
 
         All checks happen before the first write, so a rejection writes nothing.

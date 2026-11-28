@@ -85,7 +85,7 @@ def run(api: Api) -> dict:
             return {"result": "FAIL", "steps": steps, "problems": problems}
         wallets.append(wal["id"])
     a, b = wallets
-    s, dep, _ = api.call("POST", f"/wallets/{a}/deposits", {"amount_minor": DEPOSIT}, key=new_key("deposit"))
+    s, _, _ = api.call("POST", f"/wallets/{a}/deposits", {"amount_minor": DEPOSIT}, key=new_key("deposit"))
     step("fund sender with 50000", s == 201, {"status": s})
 
     # 2. record balances

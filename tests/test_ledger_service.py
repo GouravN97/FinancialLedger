@@ -1,5 +1,6 @@
 """Service tests for FR-1, FR-2 and FR-4 (TQ-1, TQ-3 at service level, TQ-4)."""
 
+import itertools
 import uuid
 
 import pytest
@@ -198,7 +199,7 @@ def test_sequence_and_hash_chain(svc, conn, funded):
     rows = conn.execute("SELECT seq, prev_hash, hash FROM transactions ORDER BY seq").fetchall()
     assert [r["seq"] for r in rows] == [1, 2, 3]
     assert rows[0]["prev_hash"] == GENESIS_HASH
-    for prev, cur in zip(rows, rows[1:]):
+    for prev, cur in itertools.pairwise(rows):
         assert cur["prev_hash"] == prev["hash"]
 
 
