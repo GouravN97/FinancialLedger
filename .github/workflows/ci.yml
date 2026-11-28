@@ -15,8 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install pytest pytest-cov ruff
+      - run: pip install fastapi uvicorn httpx                                 # the API and its HTTP tests (TQ-3)
       - run: ruff check .                                                      # NFR-19
-      - run: python -m pytest -q --cov=app/ledger --cov-fail-under=85          # NFR-18, TQ-5
+      - run: python -m pytest -q -rs --cov=app/ledger --cov-fail-under=85          # NFR-18, TQ-5
       - run: python scripts/check_skills.py && python scripts/check_brain.py   # SK-1
       - uses: gitleaks/gitleaks-action@v2                                      # NFR-15
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
