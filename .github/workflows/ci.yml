@@ -19,5 +19,7 @@ jobs:
       - run: ruff check .                                                      # NFR-19
       - run: python -m pytest -q -rs --cov=app/ledger --cov-fail-under=85          # NFR-18, TQ-5
       - run: python scripts/check_skills.py && python scripts/check_brain.py   # SK-1
+      - if: hashFiles('app/api.py', 'app/api/**') != ''                        # NFR-20: once the API is merged
+        run: python skills/local-check/scripts/local_check.py --skip-install --skip-tests
       - uses: gitleaks/gitleaks-action@v2                                      # NFR-15
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
