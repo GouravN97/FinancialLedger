@@ -12,5 +12,9 @@ Run each case on a throwaway copy of the repository and record the result below.
 
 ## Results
 
+"Dry run" means the author of the run wrote the expected outputs by script on a throwaway copy and checked them. It does not show that an agent following the skill produces them, so it is not a Pass. Re-run in a fresh agent session.
+
 | Date | Case | Pass/Fail | Notes | Run by |
 |---|---|---|---|---|
+| 2026-11-28 | 1–4 | Dry run | Move, merge, link-fix and contradiction assertions held | Claude (AI), for Shive |
+| | 5 | Not run | Needs a real agent invocation | |

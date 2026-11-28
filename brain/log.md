@@ -14,3 +14,4 @@ created: 2026-11-08
 | 2026-11-27 | manual | VishudhaSood | Added ai-sessions/2026-11-27-ledger-core; linked research notes and ADRs in index | ledger/core |
 | 2026-11-28 | manual | VishudhaSood | Added skills/simulate-transfer (SK-6) with evals, crash tests (TQ-12), transfer sequence and class diagrams | ledger/core |
 | 2026-11-28 | manual | Claude (for Shive S Bhat) | Added resources/research/idempotency-keys to fix broken links; front matter on index and log | quality/ci |
+| 2026-11-28 | manual | Claude (for Shive S Bhat) | Added local-check and brain-refine skills, testing docs and traceability matrix | quality/* |

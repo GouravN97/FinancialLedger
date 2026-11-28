@@ -14,3 +14,6 @@ Cases 2 to 4 are automated in `tests/test_local_check_skill.py` against a stand-
 
 | Date | Case | Pass/Fail | Notes | Run by |
 |---|---|---|---|---|
+| | 1 | Not run | Blocked: API not merged (`server` fails with no module `app.api`) | |
+| 2026-11-28 | 2–4 | Pass | `tests/test_local_check_skill.py`, 5 tests, stand-in server | Claude (AI), for Shive |
+| 2026-11-28 | 5 | Pass | `LEDGER_DB_PATH` pointed at a missing file; it was not created (stand-in API) | Claude (AI), for Shive |
