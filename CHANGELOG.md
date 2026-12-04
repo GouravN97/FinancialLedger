@@ -11,3 +11,5 @@
 - AGENTS.md and pull request template: PR #5
 - End-to-end, security and crash tests through HTTP: PR #5
 - Inspection checklist, traceability matrix, eval records and defect log: PR #5
+- OpenAPI response examples for every route (NFR-21); all SQL moved into the repository layer (NFR-16): PR #7
+- ADRs 0003 to 0005, research notes on API errors, API keys and openapi_extra, brain-refine run: PR #8
