@@ -44,6 +44,7 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 
 ## Stage review notes
 <!-- one link per stage, added at the end of each stage (SB-2) -->
+- [[stage-2-design]]: Stage 2 (design)
 
 ## Run log
 See [[log]].
