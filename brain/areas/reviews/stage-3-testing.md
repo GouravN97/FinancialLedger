@@ -4,7 +4,7 @@ title: Stage 3 review (testing)
 tags:
   - review
 stage: 3
-author: GouravN97 (with Claude); to be edited by the whole team
+author: GouravN97, Shive S Bhat, Vishudha Sood
 created: 2026-12-04
 ---
 
