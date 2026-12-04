@@ -33,13 +33,21 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app import openapi_docs as ex
 from app.admin_keys import key_hash
 from app.db.connection import connect, init_db
 from app.errors import LedgerError
 from app.ledger.hashing import request_fingerprint
 from app.ledger.reconciliation import reconcile
 from app.ledger.repository import LedgerRepository
-from app.ledger.service import IdempotencyRequest, LedgerService, Outcome
+from app.ledger.service import (
+    DEFAULT_PAGE_SIZE,
+    MAX_PAGE_SIZE,
+    IdempotencyRequest,
+    LedgerService,
+    Outcome,
+)
+from app.openapi_docs import doc, drop_fastapi_validation_responses, query_param
 
 log = logging.getLogger("ledger.api")
 
@@ -111,6 +119,16 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
         description="Double-entry wallet ledger. Amounts are integer minor units (₹100.50 = 10050).",
     )
 
+    # NFR-21: every route documents an example request and response (app/openapi_docs.py).
+    default_openapi = app.openapi
+
+    def openapi() -> dict:
+        if app.openapi_schema is None:
+            drop_fastapi_validation_responses(default_openapi())
+        return app.openapi_schema
+
+    app.openapi = openapi
+
     def with_service(work: Callable[[LedgerService], Any]):
         """Run work on its own connection in a worker thread (FR-3: one connection per request)."""
         def run():
@@ -161,7 +179,8 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
     # ------------------------------------------------------------ health (SK-5)
 
-    @app.get("/health", tags=["health"], summary="Check the server and database")
+    @app.get("/health", tags=["health"], summary="Check the server and database",
+             openapi_extra=doc(ok=(200, {"status": "ok"}), errors=("SERVICE_UNAVAILABLE",)))
     async def health():
         def check():
             conn = connect(path)
@@ -178,25 +197,31 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
     # ------------------------------------------------------------ FR-1 accounts and wallets
 
     @app.post("/accounts", status_code=201, tags=["accounts"], summary="Create an account (FR-1.1)",
-              openapi_extra=_example({"name": "Asha"}))
+              openapi_extra=doc(request={"name": "Asha"}, ok=(201, ex.ACCOUNT),
+                                errors=("VALIDATION_ERROR",)))
     async def create_account(request: Request):
         body = await read_body(request, ("name",))
         return JSONResponse(await with_service(lambda s: s.create_account(body["name"])), status_code=201)
 
     @app.post("/accounts/{account_id}/wallets", status_code=201, tags=["accounts"],
-              summary="Create a wallet in a currency (FR-1.2)", openapi_extra=_example({"currency": "INR"}))
+              summary="Create a wallet in a currency (FR-1.2)",
+              openapi_extra=doc(request={"currency": "INR"}, ok=(201, ex.NEW_WALLET),
+                                errors=("VALIDATION_ERROR", "ACCOUNT_NOT_FOUND", "WALLET_EXISTS")))
     async def create_wallet(account_id: str, request: Request):
         body = await read_body(request, ("currency",))
         wallet = await with_service(lambda s: s.create_wallet(account_id, body["currency"]))
         return JSONResponse(wallet, status_code=201)
 
-    @app.get("/wallets/{wallet_id}", tags=["wallets"], summary="Read a wallet and its balance (FR-1.5)")
+    @app.get("/wallets/{wallet_id}", tags=["wallets"], summary="Read a wallet and its balance (FR-1.5)",
+             openapi_extra=doc(ok=(200, ex.WALLET), errors=("VALIDATION_ERROR", "WALLET_NOT_FOUND")))
     async def get_wallet(wallet_id: str):
         return await with_service(lambda s: s.get_wallet(wallet_id))
 
     @app.post("/wallets/{wallet_id}/deposits", status_code=201, tags=["wallets"],
               summary="Deposit into a wallet; needs Idempotency-Key (FR-1.4)",
-              openapi_extra=_example({"amount_minor": 50000}, keyed=True))
+              openapi_extra=doc(request={"amount_minor": 50000}, ok=(201, ex.DEPOSIT), keyed=True,
+                                errors=("VALIDATION_ERROR", "IDEMPOTENCY_KEY_REQUIRED", "WALLET_NOT_FOUND",
+                                        "IDEMPOTENCY_KEY_REUSED")))
     async def deposit(wallet_id: str, request: Request):
         body = await read_body(request, ("amount_minor",))
         idem = idempotency(request, body)
@@ -206,8 +231,12 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
     @app.post("/transfers", status_code=201, tags=["transfers"],
               summary="Transfer between two wallets; needs Idempotency-Key (FR-2, FR-3)",
-              openapi_extra=_example({"source_wallet_id": "<uuid>", "destination_wallet_id": "<uuid>",
-                                      "amount_minor": 10000}, keyed=True))
+              openapi_extra=doc(request={"source_wallet_id": ex.WALLET_ID, "destination_wallet_id": ex.OTHER_WALLET_ID,
+                                         "amount_minor": 10000},
+                                ok=(201, ex.TRANSFER), keyed=True,
+                                errors=("VALIDATION_ERROR", "IDEMPOTENCY_KEY_REQUIRED", "SAME_WALLET",
+                                        "WALLET_NOT_FOUND", "IDEMPOTENCY_KEY_REUSED", "INSUFFICIENT_FUNDS",
+                                        "CURRENCY_MISMATCH")))
     async def transfer(request: Request):
         body = await read_body(request, ("source_wallet_id", "destination_wallet_id", "amount_minor"))
         idem = idempotency(request, body)
@@ -217,20 +246,28 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
     # ------------------------------------------------------------ FR-4 history and reversal
 
     @app.get("/wallets/{wallet_id}/entries", tags=["history"],
-             summary="A wallet's ledger entries in sequence order (FR-4.6)")
+             summary="A wallet's ledger entries in sequence order (FR-4.6)",
+             openapi_extra=doc(ok=(200, ex.ENTRIES), errors=("VALIDATION_ERROR", "WALLET_NOT_FOUND"),
+                               query=(query_param("limit", "Entries per page", DEFAULT_PAGE_SIZE, 1, MAX_PAGE_SIZE),
+                                      query_param("after_id", "Return entries after this entry id "
+                                                  "(next_after_id from the previous page)", 3, 0))))
     async def wallet_entries(wallet_id: str, request: Request):
-        limit = query_int(request, "limit", 50)
+        limit = query_int(request, "limit", DEFAULT_PAGE_SIZE)
         after_id = query_int(request, "after_id", None)
         return await with_service(lambda s: s.list_entries(wallet_id, limit, after_id))
 
     @app.get("/transactions/{transaction_id}", tags=["history"],
-             summary="A transaction, its entries and its reversal link (FR-4.7)")
+             summary="A transaction, its entries and its reversal link (FR-4.7)",
+             openapi_extra=doc(ok=(200, ex.TRANSACTION), errors=("VALIDATION_ERROR", "TRANSACTION_NOT_FOUND")))
     async def get_transaction(transaction_id: str):
         return await with_service(lambda s: s.get_transaction(transaction_id))
 
     @app.post("/transactions/{transaction_id}/reversal", status_code=201, tags=["admin"],
               summary="Reverse a transaction; needs X-Admin-Key and Idempotency-Key (FR-4.2, FR-4.3)",
-              openapi_extra=_example({"reason": "entered twice"}, keyed=True, admin=True))
+              openapi_extra=doc(request={"reason": "entered twice"}, ok=(201, ex.REVERSAL), keyed=True, admin=True,
+                                errors=("VALIDATION_ERROR", "IDEMPOTENCY_KEY_REQUIRED", "UNAUTHORIZED",
+                                        "TRANSACTION_NOT_FOUND", "ALREADY_REVERSED", "IDEMPOTENCY_KEY_REUSED",
+                                        "CANNOT_REVERSE_REVERSAL")))
     async def reverse(transaction_id: str, request: Request, admin_id: str = Depends(require_admin)):
         # require_admin runs first, so authentication precedes the idempotency lookup (NFR-9).
         body = await read_body(request, ("reason",))
@@ -241,7 +278,8 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
     # ------------------------------------------------------------ FR-5 reconciliation
 
     @app.get("/admin/reconciliation", tags=["admin"],
-             summary="Reconcile the whole ledger; needs X-Admin-Key (FR-5)")
+             summary="Reconcile the whole ledger; needs X-Admin-Key (FR-5)",
+             openapi_extra=doc(ok=(200, ex.RECONCILIATION), admin=True, errors=("UNAUTHORIZED",)))
     async def reconciliation(_admin_id: str = Depends(require_admin)):
         def run():
             conn = connect(path)
@@ -253,23 +291,3 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
 
     return app
 
-
-def _example(body: dict, keyed: bool = False, admin: bool = False) -> dict:
-    """OpenAPI request body and headers for a route whose body is read as raw JSON (NFR-21)."""
-    parameters = []
-    if keyed:
-        parameters.append({"name": "Idempotency-Key", "in": "header", "required": True,
-                           "schema": {"type": "string", "minLength": 8, "maxLength": 128},
-                           "example": "3f6c2b1e-transfer-0001"})
-    if admin:
-        parameters.append({"name": "X-Admin-Key", "in": "header", "required": True,
-                           "schema": {"type": "string"}})
-    return {
-        "parameters": parameters,
-        "requestBody": {"required": True, "content": {"application/json": {
-            "schema": {"type": "object", "additionalProperties": False,
-                       "properties": {k: {"type": "integer" if isinstance(v, int) else "string"}
-                                      for k, v in body.items()},
-                       "required": list(body)},
-            "example": body}}},
-    }
