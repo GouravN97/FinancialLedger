@@ -13,7 +13,7 @@ Rules for people and AI agents working on the Financial Ledger & Wallet API.
 | Requirements | SRS v1.1 (the team's PDF; it overrides the OpenAPI document) |
 | Ledger design and API contract | `docs/design/ledger-core.md` |
 | Decisions | `docs/adr/` |
-| Testing records | `docs/testing/` |
+| Testing records | `docs/testing.md`, `docs/defects.md`, `docs/testing/` |
 | Traceability | `docs/traceability.md` |
 | Second brain | `brain/` (start at `brain/index.md`) |
 | Agent skills | `skills/<name>/SKILL.md` |

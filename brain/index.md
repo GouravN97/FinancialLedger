@@ -34,6 +34,7 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 - [[rest-error-design]]: one error format, no leaked internals (NFR-11, NFR-13)
 - [[api-key-authentication]]: X-Admin-Key, hashed and revocable keys (NFR-9, NFR-17)
 - [[fastapi-openapi-extra]]: documenting raw-body routes (NFR-21, FR-2.7)
+- [[sqlite-wal-mode]]: WAL, checkpoints, same-host rule, 2026 WAL-reset bug (FR-3, NFR-5)
 
 ## Decisions (ADRs)
 - docs/adr/0001-money-representation.md
@@ -45,6 +46,7 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 ## Stage review notes
 <!-- one link per stage, added at the end of each stage (SB-2) -->
 - [[stage-2-design]]: Stage 2 (design)
+- [[stage-3-testing]]: Stage 3 (testing)
 
 ## Run log
 See [[log]].

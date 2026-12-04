@@ -27,6 +27,7 @@ Background: [[idempotency-keys]], [[double-entry-ledger]] (examples of filed not
 6. **Update `brain/index.md`**: one line per research note under "Research notes", as `- [[note]]: short description (requirement IDs)`; remove lines for notes that no longer exist.
 7. **Add one row to `brain/log.md`**:
    `| YYYY-MM-DD | brain-refine | <author> | <moved, merged and fixed> | #<pr> |`
+   Write note names in the row as plain text or in backticks, never as `[[links]]`: a link to a note you just removed or renamed would break the brain check again.
 8. **Verify and report.** `python scripts/check_brain.py` must pass. List what moved, what merged, which links changed and anything left for a person to decide.
 
 ## Rules

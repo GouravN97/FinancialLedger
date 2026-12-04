@@ -21,3 +21,5 @@ created: 2026-11-08
 | 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/api-key-authentication.md from the OWASP REST Security Cheat Sheet | docs/brain-and-adrs |
 | 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/fastapi-openapi-extra.md from FastAPI docs, Path Operation Advanced Configuration | docs/brain-and-adrs |
 | 2026-12-04 | brain-refine | GouravN97 (with Claude) | Moved rest-error-design, api-key-authentication and fastapi-openapi-extra from inbox/ to resources/research/; listed in index; no duplicates, no broken links | docs/brain-and-adrs |
+| 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/sqlite-wal-mode.md from https://www.sqlite.org/wal.html (eval case 1, kept) | stage3/testing-submission |
+| 2026-12-04 | brain-refine | GouravN97 (with Claude) | Moved sqlite-wal-mode from inbox/ to resources/research/; merged in its second ingest (eval case 3) with one extra fact; listed in index | stage3/testing-submission |
