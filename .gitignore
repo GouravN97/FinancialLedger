@@ -11,3 +11,7 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+
+# Coverage
+.coverage
+.ruff_cache/

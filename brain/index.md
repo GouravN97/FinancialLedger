@@ -1,10 +1,17 @@
+---
+type: index
+title: Brain Index
+tags: [meta]
+created: 2026-11-08
+---
+
 # Brain Index
 
 Entry point for the Financial Ledger & Wallet API knowledge base.
 Start here. Read AGENTS.md at the repo root for how agents and humans should use this vault.
 
 ## Structure (PARA)
-- [[inbox]]: unsorted new notes, waiting for brain-refine
+- inbox/: unsorted new notes, waiting for brain-refine
 - projects/: active work with deadlines
 - areas/: ongoing responsibilities (requirements, reviews, ai-sessions)
 - resources/: distilled reference notes and templates
@@ -19,6 +26,7 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 
 ## Research notes
 <!-- brain-refine keeps this list current -->
+- [[idempotency-keys]]: retries never move money twice (FR-2)
 - [[double-entry-ledger]]: debits, credits, the SYSTEM wallet (FR-1, FR-4, FR-5)
 - [[money-minor-units]]: why money is an integer (NFR-8, ADR 0001)
 - [[sqlite-transactions-and-locking]]: BEGIN IMMEDIATE, WAL, busy timeout (FR-3)
