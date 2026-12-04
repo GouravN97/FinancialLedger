@@ -59,6 +59,8 @@ Tests always use a new temporary database.
 ## Documentation
 - `docs/design/ledger-core.md`: ledger design and API contract
 - `docs/adr/`: decisions
-- `docs/testing/`: inspection, performance and defects
+- `docs/testing.md`: test plan, test cases, results and skill evals
+- `docs/defects.md`: defect log with regression tests
+- `docs/testing/`: inspection checklist and performance results
 - `docs/traceability.md`: requirements to PRs, tests, skills and ADRs
 - `AGENTS.md`: rules for contributors and AI agents
