@@ -6,6 +6,7 @@ brain/.obsidian/graph.json
 brain/.trash/
 
 # Python and local databases
+.venv/
 __pycache__/
 .pytest_cache/
 *.db
