@@ -31,10 +31,16 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 - [[money-minor-units]]: why money is an integer (NFR-8, ADR 0001)
 - [[sqlite-transactions-and-locking]]: BEGIN IMMEDIATE, WAL, busy timeout (FR-3)
 - [[hash-chains]]: tamper evidence (FR-4.4, FR-5.2)
+- [[rest-error-design]]: one error format, no leaked internals (NFR-11, NFR-13)
+- [[api-key-authentication]]: X-Admin-Key, hashed and revocable keys (NFR-9, NFR-17)
+- [[fastapi-openapi-extra]]: documenting raw-body routes (NFR-21, FR-2.7)
 
 ## Decisions (ADRs)
 - docs/adr/0001-money-representation.md
 - docs/adr/0002-ledger-schema.md
+- docs/adr/0003-idempotency-keys.md
+- docs/adr/0004-concurrency-and-locking.md
+- docs/adr/0005-http-api-design.md
 
 ## Stage review notes
 <!-- one link per stage, added at the end of each stage (SB-2) -->
