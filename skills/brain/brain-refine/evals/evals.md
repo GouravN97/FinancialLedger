@@ -19,4 +19,5 @@ Run each case on a throwaway copy of the repository and record the result below.
 | 2026-11-28 | 1–4 | Dry run | Move, merge, link-fix and contradiction assertions held | Claude (AI), for Shive |
 | | 5 | Not run | Needs a real agent invocation | |
 | 2026-12-04 | 1 | Pass | Real agent run on the repository, not a throwaway copy: 3 research notes moved from inbox/ to resources/research/ with `git mv`, listed in index.md, one log.md row, brain check passes. Same agent session that wrote the notes, so not fully independent | GouravN97 (with Claude) |
+| 2026-12-04 | 2–4 | Pass | Real agent run on a throwaway copy; setup and steps in `2026-12-04-run.md`. The verify step caught a broken link in the skill's own log row, fixed before passing | GouravN97 (with Claude) |
 | 2026-12-04 | 5 | Pass | Re-run straight after case 1: inbox empty, brain check passes, no files changed | GouravN97 (with Claude) |

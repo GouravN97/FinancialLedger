@@ -18,3 +18,4 @@ Run each case before a stage submission and record the result in the table at th
 |---|---|---|---|---|
 | 2026-11-28 | 1–3 | Dry run | File, front matter, log and brain-check assertions held | Claude (AI), for Shive |
 | | 4–5 | Not run | Need a real agent invocation | |
+| 2026-12-04 | 1–5 | Pass | Real agent run on a throwaway copy; inputs, outputs and checks in `2026-12-04-run.md`. Same session wrote the case 2 and 5 inputs, so re-run in a fresh session before Stage 4 | GouravN97 (with Claude) |
