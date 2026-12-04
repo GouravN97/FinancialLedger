@@ -35,6 +35,9 @@ Start here. Read AGENTS.md at the repo root for how agents and humans should use
 ## Decisions (ADRs)
 - docs/adr/0001-money-representation.md
 - docs/adr/0002-ledger-schema.md
+- docs/adr/0003-idempotency-keys.md
+- docs/adr/0004-concurrency-and-locking.md
+- docs/adr/0005-http-api-design.md
 
 ## Stage review notes
 <!-- one link per stage, added at the end of each stage (SB-2) -->
