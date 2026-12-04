@@ -52,19 +52,19 @@ One row per requirement. ADR numbers refer to `docs/adr/`. "—" means none appl
 | NFR-13 | Not recorded | `quality/security` | `tests/e2e/test_security.py` | — | — | HTTP test skipped until the API is merged |
 | NFR-14 | Not recorded | `quality/inspection` | — | — | — | Inspection pending |
 | NFR-15 | Not recorded | `quality/ci` | — | — | — | gitleaks step in ci.yml; not yet run |
-| NFR-16 | Not recorded | `quality/inspection` | — | — | 0002 | Inspection |
+| NFR-16 | Not recorded | #7 | `tests/test_admin_keys.py::test_no_sql_outside_the_repository_and_connection_modules` | — | 0002, 0005 | All SQL in the repository; inspection row to re-check |
 | NFR-17 | Not recorded | `quality/inspection` | — | — | — | Inspection pending |
 | NFR-18 | Not recorded | `quality/ci` | — | — | — | Coverage gate in ci.yml; not yet run |
 | NFR-19 | Not recorded | `quality/ci` | — | — | — | ruff in ci.yml |
 | NFR-20 | Not recorded | `quality/skills` | `tests/test_local_check_skill.py` | local-check | — | Not yet passed on laptops or CI |
-| NFR-21 | Not recorded | `quality/inspection` | — | — | — | Inspection pending |
-| SK-1 | Not recorded | `quality/ci` | `tests/test_ci_checks.py` | — | — |  |
-| SK-2 | Not recorded | #2 | — | brain-ingest | — | Evals: dry run only |
-| SK-3 | Not recorded | `quality/skills` | — | brain-refine | — | Evals: dry run only |
-| SK-4 | Not recorded | — | — | brain-query | — | Open: skill not on main |
-| SK-5 | Not recorded | `quality/skills` | `tests/test_local_check_skill.py` | local-check | — | Real-server case not run |
-| SK-6 | Not recorded | #2 | `tests/test_simulate_transfer_skill.py` | simulate-transfer | — | Real-server case not run |
-| SK-7 | Not recorded | `quality/skills` | — | brain-ingest, brain-refine, local-check, simulate-transfer | — | brain-query open |
+| NFR-21 | Not recorded | #7 | `tests/e2e/test_openapi_docs.py` | — | 0005 | Inspection row to re-check |
+| SK-1 | Not recorded | #4; skills/brain/ group folder in the Stage 2 PR | `tests/test_ci_checks.py` | — | — |  |
+| SK-2 | Not recorded | #2, #8 | — | brain-ingest | — | Evals: dry run only; three real ingest runs in #8 |
+| SK-3 | Not recorded | #5, #8 | — | brain-refine | — | Cases 1 and 5 passed (#8); cases 2–4 dry run only |
+| SK-4 | Not recorded | #6 | — | brain-query | — | Cases 1–5 passed, see `skills/brain/brain-query/evals/2026-12-04-run.md` |
+| SK-5 | Not recorded | #5 | `tests/test_local_check_skill.py` | local-check | — | Case 1 passed on the real server (2026-12-04) |
+| SK-6 | Not recorded | #2, #6 | `tests/test_simulate_transfer_skill.py` | simulate-transfer | — | Case 5 passed on the real server (2026-11-29) |
+| SK-7 | Not recorded | #5, #6 | — | brain-ingest, brain-refine, brain-query, local-check, simulate-transfer | — |  |
 | SK-8 | Not recorded | `quality/evals-defects` | — | brain-ingest, brain-refine, local-check, simulate-transfer | — | See each evals.md |
 | TQ-1 | Not recorded | #2 | `tests/test_money_and_hashing.py`, `tests/test_ledger_service.py` | — | — |  |
 | TQ-2 | Not recorded | #2 | `tests/test_concurrency_and_rollback.py` | — | — |  |
