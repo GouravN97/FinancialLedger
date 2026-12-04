@@ -21,27 +21,30 @@ import sys
 import uuid
 
 from app.db.connection import init_db
+from app.ledger.repository import LedgerRepository
+
+
+def key_hash(key: str) -> str:
+    """The SHA-256 hex digest stored for a key. The API uses the same function to check one."""
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
 
 def create_key(conn, name: str) -> tuple[str, str]:
     if not 1 <= len(name) <= 100:
         raise ValueError("name must be 1 to 100 characters")
     admin_id, key = str(uuid.uuid4()), secrets.token_urlsafe(32)
-    conn.execute("INSERT INTO admin_keys (id, name, key_hash) VALUES (?, ?, ?)",
-                 (admin_id, name, hashlib.sha256(key.encode("utf-8")).hexdigest()))
+    LedgerRepository(conn).insert_admin_key(admin_id, name, key_hash(key))
     return admin_id, key
 
 
 def list_keys(conn) -> list[dict]:
-    rows = conn.execute("SELECT id, name, created_at, revoked_at FROM admin_keys ORDER BY created_at").fetchall()
     return [{"id": r["id"], "name": r["name"], "created_at": r["created_at"],
-             "status": "revoked" if r["revoked_at"] else "active"} for r in rows]
+             "status": "revoked" if r["revoked_at"] else "active"}
+            for r in LedgerRepository(conn).list_admin_keys()]
 
 
 def revoke_key(conn, admin_id: str) -> bool:
-    cur = conn.execute("UPDATE admin_keys SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
-                       " WHERE id = ? AND revoked_at IS NULL", (admin_id,))
-    return cur.rowcount == 1
+    return LedgerRepository(conn).revoke_admin_key(admin_id)
 
 
 def main(argv: list[str] | None = None) -> int:

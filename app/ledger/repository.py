@@ -142,12 +142,46 @@ class LedgerRepository:
             (key, fingerprint, status_code, response_body, transaction_id, created_at),
         )
 
-    # ---------- admin keys (read only here) ----------
+    # ---------- admin keys (NFR-9, NFR-9a) ----------
+    # Only SHA-256 hashes of keys are stored or looked up; a key itself never
+    # reaches this layer.
 
     def admin_exists(self, admin_id: str) -> bool:
         return self.conn.execute(
             "SELECT 1 FROM admin_keys WHERE id = ? AND revoked_at IS NULL", (admin_id,)
         ).fetchone() is not None
+
+    def active_admin_id(self, key_hash: str) -> str | None:
+        """The id of the active (not revoked) administrator with this key hash, or None."""
+        row = self.conn.execute(
+            "SELECT id FROM admin_keys WHERE key_hash = ? AND revoked_at IS NULL", (key_hash,)
+        ).fetchone()
+        return row["id"] if row else None
+
+    def insert_admin_key(self, admin_id: str, name: str, key_hash: str) -> None:
+        self.conn.execute(
+            "INSERT INTO admin_keys (id, name, key_hash) VALUES (?, ?, ?)", (admin_id, name, key_hash)
+        )
+
+    def list_admin_keys(self) -> list[sqlite3.Row]:
+        return self.conn.execute(
+            "SELECT id, name, created_at, revoked_at FROM admin_keys ORDER BY created_at"
+        ).fetchall()
+
+    def revoke_admin_key(self, admin_id: str) -> bool:
+        """Revoke an active key; False if there is no active key with that id."""
+        cur = self.conn.execute(
+            "UPDATE admin_keys SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+            " WHERE id = ? AND revoked_at IS NULL",
+            (admin_id,),
+        )
+        return cur.rowcount == 1
+
+    # ---------- health ----------
+
+    def ping(self) -> None:
+        """Raise sqlite3.Error if the database cannot be read (GET /health)."""
+        self.conn.execute("SELECT 1").fetchone()
 
 
 def rows_to_dicts(rows: Iterable[sqlite3.Row]) -> list[dict]:
