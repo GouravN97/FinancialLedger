@@ -7,3 +7,7 @@ requires-python = ">=3.10"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "-m 'not perf'"
+markers = [
+    "perf: performance tests for NFR-1 to NFR-4 (TQ-11); run with: python -m pytest -m perf -s",
+]
