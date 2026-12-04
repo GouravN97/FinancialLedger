@@ -20,3 +20,4 @@ created: 2026-11-08
 | 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/rest-error-design.md from RFC 9457 and the OWASP REST Security Cheat Sheet | docs/brain-and-adrs |
 | 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/api-key-authentication.md from the OWASP REST Security Cheat Sheet | docs/brain-and-adrs |
 | 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/fastapi-openapi-extra.md from FastAPI docs, Path Operation Advanced Configuration | docs/brain-and-adrs |
+| 2026-12-04 | brain-refine | GouravN97 (with Claude) | Moved rest-error-design, api-key-authentication and fastapi-openapi-extra from inbox/ to resources/research/; listed in index; no duplicates, no broken links | docs/brain-and-adrs |
