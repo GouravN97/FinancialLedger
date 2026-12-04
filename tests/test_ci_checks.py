@@ -44,6 +44,14 @@ def test_missing_skill_file_fails(tmp_path):
     assert run("check_skills.py", tmp_path).returncode == 1
 
 
+def test_skills_in_a_group_folder_are_checked(tmp_path):
+    write(tmp_path, "skills/brain/brain-query/SKILL.md", "---\nname: brain-query\ndescription: x\n---\n")
+    assert run("check_skills.py", tmp_path).returncode == 0
+    write(tmp_path, "skills/brain/brain-refine/SKILL.md", "---\nname: wrong\ndescription: x\n---\n")
+    proc = run("check_skills.py", tmp_path)
+    assert proc.returncode == 1 and "skills/brain/brain-refine/SKILL.md" in proc.stdout
+
+
 @pytest.mark.parametrize("text", [
     "# no front matter\n",
     "---\ntype: x\n---\n[[does-not-exist]]\n",
