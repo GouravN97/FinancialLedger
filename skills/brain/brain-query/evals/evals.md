@@ -14,4 +14,4 @@ Run each case before a stage submission and record the result below.
 
 | Date | Case | Pass/Fail | Notes | Run by |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-04 | 1–5 | Pass | Real agent run on `main` after PR #8; full answers and citations in `2026-12-04-run.md`; `brain/` unchanged. Same session that wrote three of the notes, so re-run in a fresh session before Stage 4 | GouravN97 (with Claude) |
