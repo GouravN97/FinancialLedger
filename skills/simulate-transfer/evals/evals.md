@@ -15,4 +15,4 @@ Cases 1 to 4 are automated in `tests/test_simulate_transfer_skill.py`, which run
 | Date | Case | Pass/Fail | Notes | Run by |
 |---|---|---|---|---|
 | 2026-11-28 | 1–4 | Pass | Automated harness, before the FastAPI routes exist | VishudhaSood (with Claude) |
-| | 5 | | Run after the API PR is merged | |
+| 2026-11-28 | 1–4 | Pass | Re-run after lint fixes, 5 tests, stand-in server | Claude (AI), for Shive |

@@ -12,6 +12,9 @@ Run each case before a stage submission and record the result in the table at th
 
 ## Results
 
+"Dry run" means the author of the run wrote the expected outputs by script on a throwaway copy and checked them. It does not show that an agent following the skill produces them, so it is not a Pass. Re-run in a fresh agent session.
+
 | Date | Case | Pass/Fail | Notes | Run by |
 |---|---|---|---|---|
-| | | | | |
+| 2026-11-28 | 1–3 | Dry run | File, front matter, log and brain-check assertions held | Claude (AI), for Shive |
+| | 4–5 | Not run | Need a real agent invocation | |
