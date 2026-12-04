@@ -15,4 +15,5 @@ created: 2026-11-08
 | 2026-11-28 | manual | VishudhaSood | Added skills/simulate-transfer (SK-6) with evals, crash tests (TQ-12), transfer sequence and class diagrams | ledger/core |
 | 2026-11-28 | manual | Claude (for Shive S Bhat) | Added resources/research/idempotency-keys to fix broken links; front matter on index and log | quality/ci |
 | 2026-11-28 | manual | Claude (for Shive S Bhat) | Added local-check and brain-refine skills, testing docs and traceability matrix | quality/* |
+| 2026-11-29 | manual | VishudhaSood | Added HTTP API (app/api.py), admin key tool, brain-query skill (SK-4); simulate-transfer eval case 5 passed on the real server | api/routes |
 | 2026-11-28 | manual | VishudhaSood | Added tests/test_performance.py for NFR-1 to NFR-4 (TQ-11); perf marker in pyproject | ledger/perf |

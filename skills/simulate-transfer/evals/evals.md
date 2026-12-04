@@ -16,3 +16,4 @@ Cases 1 to 4 are automated in `tests/test_simulate_transfer_skill.py`, which run
 |---|---|---|---|---|
 | 2026-11-28 | 1–4 | Pass | Automated harness, before the FastAPI routes exist | VishudhaSood (with Claude) |
 | 2026-11-28 | 1–4 | Pass | Re-run after lint fixes, 5 tests, stand-in server | Claude (AI), for Shive |
+| 2026-11-29 | 5 | Pass | Real FastAPI server (`python -m app`) with a key from `app.admin_keys`; all 8 steps passed, final balances 10000 / 40000 | VishudhaSood (with Claude) |
