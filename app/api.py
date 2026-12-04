@@ -4,7 +4,8 @@
     app = create_app("ledger.db")          # or create_app() with LEDGER_DB_PATH set
 
 Routes only translate HTTP to LedgerService calls and back. They contain no
-SQL and no money rules (NFR-16); those live in app/ledger/.
+SQL and no money rules (NFR-16): SQL is in app/ledger/repository.py, and
+money rules are in the rest of app/ledger/.
 
 Request bodies are read as raw JSON and passed to the service unchanged, so
 "100" and 100.0 are never coerced into 100 (FR-2.7, ADR 0001). Unknown
@@ -18,7 +19,6 @@ routes are not served.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import logging
 import os
@@ -33,10 +33,12 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.admin_keys import key_hash
 from app.db.connection import connect, init_db
 from app.errors import LedgerError
 from app.ledger.hashing import request_fingerprint
 from app.ledger.reconciliation import reconcile
+from app.ledger.repository import LedgerRepository
 from app.ledger.service import IdempotencyRequest, LedgerService, Outcome
 
 log = logging.getLogger("ledger.api")
@@ -127,17 +129,14 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
         key = request.headers.get("X-Admin-Key")
         if not key:
             raise LedgerError("UNAUTHORIZED", "administrator key is missing, wrong or revoked")
-        digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
         conn = connect(path)
         try:
-            row = conn.execute(
-                "SELECT id FROM admin_keys WHERE key_hash = ? AND revoked_at IS NULL", (digest,)
-            ).fetchone()
+            admin_id = LedgerRepository(conn).active_admin_id(key_hash(key))
         finally:
             conn.close()
-        if row is None:
+        if admin_id is None:
             raise LedgerError("UNAUTHORIZED", "administrator key is missing, wrong or revoked")
-        return row["id"]
+        return admin_id
 
     # ------------------------------------------------------------ error handlers
 
@@ -167,7 +166,7 @@ def create_app(db_path: str | Path | None = None) -> FastAPI:
         def check():
             conn = connect(path)
             try:
-                conn.execute("SELECT 1").fetchone()
+                LedgerRepository(conn).ping()
             finally:
                 conn.close()
         try:
