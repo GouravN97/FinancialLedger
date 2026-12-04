@@ -17,3 +17,6 @@ created: 2026-11-08
 | 2026-11-28 | manual | Claude (for Shive S Bhat) | Added local-check and brain-refine skills, testing docs and traceability matrix | quality/* |
 | 2026-11-29 | manual | VishudhaSood | Added HTTP API (app/api.py), admin key tool, brain-query skill (SK-4); simulate-transfer eval case 5 passed on the real server | api/routes |
 | 2026-11-28 | manual | VishudhaSood | Added tests/test_performance.py for NFR-1 to NFR-4 (TQ-11); perf marker in pyproject | ledger/perf |
+| 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/rest-error-design.md from RFC 9457 and the OWASP REST Security Cheat Sheet | docs/brain-and-adrs |
+| 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/api-key-authentication.md from the OWASP REST Security Cheat Sheet | docs/brain-and-adrs |
+| 2026-12-04 | brain-ingest | GouravN97 (with Claude) | Added inbox/fastapi-openapi-extra.md from FastAPI docs, Path Operation Advanced Configuration | docs/brain-and-adrs |
